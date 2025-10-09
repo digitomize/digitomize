@@ -1,5 +1,3 @@
-// ? APIs to MongoDB
-
 import dotenv from "dotenv";
 import { UpcomingHackathon, AllHackathon } from "../models/Hackathon.js";
 import devfolioHackathons from "./platforms/devfolioController.js";
@@ -8,85 +6,108 @@ import unstopHackathons from "./platforms/unstopController.js";
 
 dotenv.config({ path: "../../.env" });
 
-//* Clear the UpcomingHackathon collection in MongoDB
-async function clearUpcoming () {
+/**
+ * Clear expired hackathons from UpcomingHackathon collection
+ */
+async function clearUpcoming() {
   try {
     const currentTime = Math.floor(Date.now() / 1000);
-    await UpcomingHackathon.deleteMany({ registerationEndTimeUnix: { $lt: currentTime } });
-    console.log("Deleted the hackathons whose registerations have closed.");
+    const result = await UpcomingHackathon.deleteMany({
+      registerationEndTimeUnix: { $lt: currentTime }
+    });
+    console.log(`✅ Cleared ${result.deletedCount} expired hackathons from UpcomingHackathon.`);
   } catch (err) {
-    console.log("Error while deleting the hackathons whose registerations have closed:", err);
+    console.error("❌ Failed to clear expired hackathons from UpcomingHackathon:");
+    console.error(err);
   }
 }
 
-//* Add Hackathons to the DB,
-async function addToDB (hackathons, platform) {
+/**
+ * Add fetched hackathons to MongoDB collections
+ * @param {Array} hackathons - List of hackathons
+ * @param {String} platform - Platform name
+ */
+async function addToDB(hackathons, platform) {
   try {
-    // Sorting contests
     hackathons.sort((a, b) => a.registerationStartTimeUnix - b.registerationStartTimeUnix);
 
+    // Add to UpcomingHackathon
     try {
-      // Add to UpcomingHackathon collection
       await UpcomingHackathon.insertMany(hackathons, { ordered: false });
-      console.log(
-        `│ Updated hackathons for ${platform}`.padEnd(53) + "│",
-      );
+      console.log(`✅ Added hackathons to UpcomingHackathon for ${platform}`);
     } catch (upcomingErr) {
       if (upcomingErr.code === 11000) {
-        console.log(
-          `│ Some duplicate(s) in UpcomingHackathon for ${platform}`.padEnd(53) +
-            "│",
-        );
+        console.warn(`⚠️  Duplicate entries in UpcomingHackathon for ${platform}`);
       } else {
-        throw upcomingErr;
+        console.error(`❌ Error adding to UpcomingHackathon for ${platform}:`);
+        console.error(upcomingErr);
       }
     }
 
+    // Add to AllHackathon
     try {
-      // Update AllHackathon collection
       await AllHackathon.insertMany(hackathons, { ordered: false });
-      console.log(`│ Updated AllHackathons for ${platform}`.padEnd(53) + "│");
+      console.log(`✅ Added hackathons to AllHackathon for ${platform}`);
     } catch (allErr) {
       if (allErr.code === 11000) {
-        console.log(
-          `│ Some duplicate(s) in AllHackathon for ${platform}`.padEnd(53) + "│",
-        );
+        console.warn(`⚠️  Duplicate entries in AllHackathon for ${platform}`);
       } else {
-        throw allErr;
+        console.error(`❌ Error adding to AllHackathon for ${platform}:`);
+        console.error(allErr);
       }
     }
+
   } catch (err) {
-    console.log(`Error adding hackathons to MongoDB for ${platform}`, err);
+    console.error(`❌ Unexpected error while processing hackathons for ${platform}:`);
+    console.error(err);
   }
 }
 
-async function syncHackathons () {
+/**
+ * Sync hackathons from APIs to MongoDB
+ */
+async function syncHackathons() {
   try {
     console.log("===============================================");
-    console.log("Syncing Data | API to MongoDB");
+    console.log("🔄 Syncing Hackathon Data | API → MongoDB");
     console.log("===============================================");
 
-    //* Clearing the UpcomingHackathon collection
     await clearUpcoming();
 
-    console.log("┌────────────────────Devfolio────────────────────┐");
-    const devfolioData = await devfolioHackathons.devfolio_c();
-    await addToDB(devfolioData, "Devfolio");
+    console.log("┌────────────── Devfolio ──────────────┐");
+    try {
+      const devfolioData = await devfolioHackathons.devfolio_c();
+      await addToDB(devfolioData, "Devfolio");
+    } catch (err) {
+      console.error("❌ Failed to sync Devfolio hackathons:");
+      console.error(err);
+    }
 
-    console.log("┌────────────────────Devpost────────────────────┐");
-    const devpostData = await devpostHackathons.devpost_c();
-    await addToDB(devpostData, "Devpost");
+    console.log("┌────────────── Devpost ───────────────┐");
+    try {
+      const devpostData = await devpostHackathons.devpost_c();
+      await addToDB(devpostData, "Devpost");
+    } catch (err) {
+      console.error("❌ Failed to sync Devpost hackathons:");
+      console.error(err);
+    }
 
-    console.log("┌────────────────────Unstop────────────────────┐");
-    const unstopData = await unstopHackathons.unstop_c();
-    await addToDB(unstopData, "Unstop");
+    console.log("┌────────────── Unstop ────────────────┐");
+    try {
+      const unstopData = await unstopHackathons.unstop_c();
+      await addToDB(unstopData, "Unstop");
+    } catch (err) {
+      console.error("❌ Failed to sync Unstop hackathons:");
+      console.error(err);
+    }
 
-    //* All Functions Synced.
     console.log("===============================================");
-    console.log("All Hackathons Synced. | API to MongoDB");
+    console.log("✅ All Hackathons Synced Successfully.");
     console.log("===============================================");
+
   } catch (error) {
-    console.log("Error fetching or syncing hackathons:", error);
+    console.error("❌ General failure during hackathon sync:");
+    console.error(error);
   }
 }
 
