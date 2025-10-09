@@ -1,34 +1,40 @@
+import React, { useState, useEffect } from "react";
 import { Link } from "react-scroll";
-
 import Typewriter from "typewriter-effect";
-
 import Filter from "./Contests/Filter";
 import ScrollToTop from "./globals/ScrollToTop";
+import Loader from "../components/Loader"; // 👈 import loader
 
 function Home() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate content loading (you can adjust delay)
+    const timer = setTimeout(() => setLoading(false), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) return <Loader />; // 👈 show loader until done
+
   return (
     <div className="container flex flex-col mx-auto scroll-smooth">
       <div className="button-container scroll-smooth h-[85vh] flex flex-col justify-center items-center z-[1] max-md:h-[80vh] max-md:mb-12 ">
-        {/* <Typography variant="h1" align="center"> */}
         <h1 className="font-['Outfit'] text-center mt-0 md:text-8xl font-extrabold tracking-wide lowercase text-white max-md:text-6xl">
           Your Ultimate Contest List
         </h1>
-        {/* </Typography> */}
 
         <p className="text-center text-2xl font-light mb-8 max-md:text-4xl">
           <Typewriter
             options={{ loop: true, delay: 100 }}
             onInit={(typewriter) => {
               typewriter
-                .typeString("#include \"contests/upcoming\"")
+                .typeString('#include "contests/upcoming"')
                 .pauseFor(10000)
-
                 .start();
             }}
           />
         </p>
 
-        {/* Scroll to Contests button */}
         <Link to="allContests">
           <button className="btn md:min-w-96 h-24 bg-black border-2 hover:border-[#D1E5F4] border-[#D1E5F4] shadow-[7px_7px_0px_#D1E5F4] text-white rounded-xl cursor-pointer md:text-4xl font-medium flex flex-col items-center justify-center mt-8 max-w-80 max-text-2xl lowercase transition-transform transform-gpu hover:scale-110 scroll-smooth flex-nowrap">
             <span className="pt-2 text-4xl">contests</span>
@@ -44,7 +50,7 @@ function Home() {
           </button>
         </Link>
       </div>
-      {/* <------ Filter for Contest | STARTS------> */}
+
       <Filter />
       <div className="divider"></div>
       <ScrollToTop toid={"allContests"} h={1} />
