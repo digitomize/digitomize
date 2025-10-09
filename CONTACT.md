@@ -1,36 +1,59 @@
 # Contact Information
 
-Thank you for your interest in [Digitomize](https://github.com/digitomize/digitomize). We welcome your feedback, contributions, and questions. Here are the various ways you can get in touch with us:
+Thank you for your interest in [Digitomize](https://github.com/digitomize/digitomize)!  
+We welcome your feedback, contributions, and questions. Here are the various ways you can reach us:
 
-## Issues
+---
 
-If you encounter any bugs, have feature requests, or want to suggest improvements, please [open an issue](../../issues) on our issues page. Please provide detailed information about the problem. Include steps to reproduce the issue, expected and actual results, and any relevant logs or screenshots.
+## 📂 Issues
 
-## Discussion and Support
+If you encounter bugs, have feature requests, or want to suggest improvements, please [open an issue](../../issues).  
+When submitting an issue, include:
 
-- [Discord Community](https://digitomize.com/discord): Join our Discord server for real-time discussions and community interaction.
+- Clear steps to reproduce the problem
+- Expected and actual results
+- Relevant logs, error messages, or screenshots
 
-## Social Media
+---
 
-Follow us on social media for the latest updates and announcements:
+## 💬 Discussion and Support
+
+- Join our [Discord Community](https://digitomize.com/discord) for real-time discussions, help, and community support.
+
+---
+
+## 📣 Social Media
+
+Follow us for updates, announcements, and insights:
 
 - [LinkedIn](https://www.linkedin.com/company/digitomize/)
 - [Instagram](https://www.instagram.com/digitomize/)
-- [Twitter](https://twitter.com/digitomize)
+- [Twitter / X](https://twitter.com/digitomize)
 
-## Email
+---
 
-You can also reach out to us via email:
+## 📧 Email
 
-- For General inquiries, Support requests, and Bug reports, please reach out to us at [support@digitomize.com](mailto:support@digitomize.com)
-- For Partnerships or collaborations, feel free to contact Pranshu directly at [pranshu@digitomize.com](mailto:pranshu@digitomize.com)
+You can contact us via email:
 
-## Contribution Guidelines
+- **General inquiries / Support / Bug reports**: [support@digitomize.com](mailto:support@digitomize.com)  
+- **Partnerships or Collaborations**: [pranshu@digitomize.com](mailto:pranshu@digitomize.com)
 
-If you're interested in contributing to the project, please read our [Contribution Guidelines](CONTRIBUTING.md) for information on how to get started.
+---
 
-## Code of Conduct
+## 🛠 Contribution Guidelines
 
-We expect all contributors, users, and community members to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please take a moment to familiarize yourself with our guidelines for a positive and inclusive community.
+Interested in contributing to the project?  
+Please read our [Contribution Guidelines](CONTRIBUTING.md) to learn how to get started and follow best practices.
 
-Thank you for your interest and support!
+---
+
+## 🤝 Code of Conduct
+
+We expect all contributors, users, and community members to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md).  
+Please take a moment to review our guidelines for maintaining a respectful and inclusive environment.
+
+---
+
+Thank you again for your interest and support!  
+— The Digitomize Team 🚀
