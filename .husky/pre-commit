@@ -1,4 +1,6 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
-# npm run eslint-fix
+"scripts": {
+  "prepare": "husky install"
+},
+"lint-staged": {
+  "*.{js,ts,jsx,tsx}": "eslint --fix"
+}
