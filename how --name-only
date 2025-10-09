@@ -1,0 +1,112 @@
+* [33m2a0a3ef[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mhackathon-fix[m[33m)[m Added UserDashboard component and updated dashboard pages
+* [33mbf3ede1[m[33m ([m[1;31morigin/hackathon-fix[m[33m)[m feat: added loading indicator to ImageUploader component (Fixes #1083)
+* [33meb301b8[m feat: added loading indicator to ImageUploader component (Fixes #1083)
+* [33m1a04325[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Temp: save logger changes before merge
+* [33m8518021[m Fix: set correct distDir for Vercel
+* [33md9f9013[m Fix 404: added vercel.json rewrite rule
+* [33md89950a[m DIG-119: Test backend logs with colors
+* [33me7797ed[m Create zerops.yml
+*   [33mb7eb0ee[m Merge pull request #1080 from digitomize/revert-1074-main
+[32m|[m[33m\[m  
+[32m|[m * [33m9068f76[m Revert "ESLint fixes applied to ensure code quality and consistency"
+[32m|[m[32m/[m  
+*   [33m6d66c07[m Merge pull request #1074 from Saanvi26/main
+[34m|[m[35m\[m  
+[34m|[m * [33m4c54e62[m ESLint fixes applied to ensure code quality and consistency
+[34m|[m[34m/[m  
+*   [33m9b7ec3a[m Merge pull request #1008 from redtrib3/ft-scrolltotop-fixmc
+[36m|[m[1;31m\[m  
+[36m|[m * [33m2f25263[m feat: Scroll-to-top button globally changes: App.jsx-> added scrollToTop component. ScrollToTop component -> minor style change to accomodate pages.
+* [1;31m|[m   [33m3eb5261[m Merge pull request #1017 from Latish705/bug/improve_auth_modal
+[1;32m|[m[1;33m\[m [1;31m\[m  
+[1;32m|[m * [1;31m|[m [33maa03114[m adding type button
+[1;32m|[m * [1;31m|[m [33me138181[m adding minimum width for start width
+[1;32m|[m * [1;31m|[m [33m972922d[m bug fix and increase readability
+[1;32m|[m * [1;31m|[m [33m6f3b3f5[m improving the perfomance of auth modal
+[1;32m|[m [1;31m|[m[1;31m/[m  
+* [1;31m|[m   [33md4a70d2[m Merge pull request #1023 from vinayak-vohra/fix-#939
+[1;34m|[m[1;35m\[m [1;31m\[m  
+[1;34m|[m * [1;31m|[m [33mf536308[m fix: update button state on successful login and signup
+* [1;35m|[m [1;31m|[m   [33m0e814aa[m Merge pull request #1011 from RamakrushnaBiswal/rama-dev
+[1;35m|[m[31m\[m [1;35m\[m [1;31m\[m  
+[1;35m|[m [31m|[m[1;35m/[m [1;31m/[m  
+[1;35m|[m[1;35m/[m[31m|[m [1;31m|[m   
+[1;35m|[m * [1;31m|[m [33md9d5dbd[m Rwquired logos added in the supported by section
+[1;35m|[m [1;31m|[m[1;31m/[m  
+* [1;31m|[m   [33mdd6532b[m Merge pull request #1021 from digitomize/all-contributors/add-RohittCodes
+[32m|[m[33m\[m [1;31m\[m  
+[32m|[m * [1;31m|[m [33m8c7624c[m docs: update .all-contributorsrc
+[32m|[m * [1;31m|[m [33mebe00dc[m docs: update README.md
+[32m|[m[32m/[m [1;31m/[m  
+* [1;31m|[m   [33m82a9667[m Merge pull request #1019 from RohittCodes/fix-728
+[1;31m|[m[35m\[m [1;31m\[m  
+[1;31m|[m [35m|[m[1;31m/[m  
+[1;31m|[m[1;31m/[m[35m|[m   
+[1;31m|[m * [33m1722987[m fix load page button
+[1;31m|[m[1;31m/[m  
+*   [33m350b13c[m Merge pull request #1004 from digitomize/all-contributors/add-RamakrushnaBiswal
+[36m|[m[1;31m\[m  
+[36m|[m * [33mfb7d4dc[m docs: update .all-contributorsrc
+[36m|[m * [33md14289f[m docs: update README.md
+[36m|[m[36m/[m  
+*   [33mb99a1f6[m Merge pull request #1003 from RamakrushnaBiswal/readme-dev
+[1;32m|[m[1;33m\[m  
+[1;32m|[m * [33m04c41bc[m Update README.md
+[1;32m|[m *   [33mb3c87fe[m Merge branch 'digitomize:main' into readme-dev
+[1;32m|[m [1;34m|[m[1;35m\[m  
+[1;32m|[m * [1;35m|[m [33m51f9762[m Update README.md
+* [1;35m|[m [1;35m|[m   [33m0c45b35[m Merge pull request #945 from Latish705/feature/auth_modal
+[1;36m|[m[31m\[m [1;35m\[m [1;35m\[m  
+[1;36m|[m * [1;35m|[m [1;35m|[m [33mcf4fc9a[m Merge branch 'main' into feature/auth_modal
+[1;36m|[m [32m|[m[1;35m\[m[1;35m|[m [1;35m|[m 
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m400c908[m added the props the render default tab
+[1;36m|[m * [1;35m|[m [1;35m|[m [33mce6baa6[m final fix for button color
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m75b4041[m fixed the colour of button
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m25f253c[m fixed the colour of button
+[1;36m|[m * [1;35m|[m [1;35m|[m [33mdc8f31a[m small fix
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m3c7a691[m small fix
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m07bdebb[m removing the scrolling of background
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m9cb8087[m fixed small bug of adding type button useEffect
+[1;36m|[m * [1;35m|[m [1;35m|[m [33m0d02c29[m fixing starting with signup
+[1;36m|[m * [1;35m|[m [1;35m|[m [33mdc5c67f[m adding feature auth modal
+* [33m|[m [1;35m|[m [1;35m|[m   [33m428a03e[m Merge pull request #986 from RamakrushnaBiswal/ram-dev
+[1;35m|[m[35m\[m [33m\[m [1;35m\[m [1;35m\[m  
+[1;35m|[m [35m|[m[1;35m_[m[33m|[m[1;35m_[m[1;35m|[m[1;35m/[m  
+[1;35m|[m[1;35m/[m[35m|[m [33m|[m [1;35m|[m   
+[1;35m|[m * [33m|[m [1;35m|[m [33md8995d2[m Update App.jsx
+[1;35m|[m * [33m|[m [1;35m|[m [33mace25ba[m Update App.jsx
+[1;35m|[m * [33m|[m [1;35m|[m [33mf7a459d[m Update App.jsx
+[1;35m|[m * [33m|[m [1;35m|[m [33m96c5955[m Update App.jsx
+[1;35m|[m * [33m|[m [1;35m|[m [33m8809dc3[m Update App.jsx
+[1;35m|[m * [33m|[m [1;35m|[m [33m2c650f3[m Loader added
+* [35m|[m [33m|[m [1;35m|[m   [33m4d8e8a8[m Merge pull request #1002 from digitomize/all-contributors/add-Ajen07
+[36m|[m[1;31m\[m [35m\[m [33m\[m [1;35m\[m  
+[36m|[m * [35m|[m [33m|[m [1;35m|[m [33m13485e1[m docs: update .all-contributorsrc
+[36m|[m * [35m|[m [33m|[m [1;35m|[m [33mac93a00[m docs: update README.md
+[36m|[m[36m/[m [35m/[m [33m/[m [1;35m/[m  
+* [35m|[m [33m|[m [1;35m|[m   [33m13786db[m Merge pull request #882 from Ajen07/feature/email_verification_on_signup
+[1;35m|[m[1;33m\[m [35m\[m [33m\[m [1;35m\[m  
+[1;35m|[m [1;33m|[m[1;35m_[m[35m|[m[1;35m_[m[33m|[m[1;35m/[m  
+[1;35m|[m[1;35m/[m[1;33m|[m [35m|[m [33m|[m   
+[1;35m|[m * [35m|[m [33m|[m [33m1b153a1[m minor changes
+[1;35m|[m * [35m|[m [33m|[m [33m7275c7b[m minor changes
+[1;35m|[m * [35m|[m [33m|[m [33mef468a3[m minor changes
+[1;35m|[m * [35m|[m [33m|[m [33mb679a91[m updated button and minor changes
+[1;35m|[m * [35m|[m [33m|[m [33mdceb423[m fixed suggested changes
+[1;35m|[m * [35m|[m [33m|[m [33m1e6a8f0[m minor changes
+[1;35m|[m * [35m|[m [33m|[m [33m791a53b[m added new font and gradient to text
+[1;35m|[m * [35m|[m [33m|[m   [33mf8f29e1[m Merge branch 'main' of https://github.com/digitomize/digitomize into feature/email_verification_on_signup
+[1;35m|[m [1;34m|[m[1;35m\[m [35m\[m [33m\[m  
+[1;35m|[m * [1;35m\[m [35m\[m [33m\[m   [33m0ea8433[m Merge branch 'main' of https://github.com/digitomize/digitomize into feature/email_verification_on_signup
+[1;35m|[m [1;36m|[m[33m\[m [1;35m\[m [35m\[m [33m\[m  
+[1;35m|[m [1;36m|[m [33m|[m [1;35m|[m[33m_[m[35m|[m[33m/[m  
+[1;35m|[m [1;36m|[m [33m|[m[33m/[m[1;35m|[m [35m|[m   
+[1;35m|[m * [33m|[m [1;35m|[m [35m|[m [33m2e4d13f[m reduced dynamic variables in animations
+[1;35m|[m * [33m|[m [1;35m|[m [35m|[m [33m9be152e[m minor changes
+[1;35m|[m * [33m|[m [1;35m|[m [35m|[m   [33me64ed0c[m Merge branch 'main' of https://github.com/digitomize/digitomize into feature/email_verification_on_signup
+[1;35m|[m [32m|[m[33m\[m [33m\[m [1;35m\[m [35m\[m  
+[1;35m|[m * [33m|[m [33m|[m [1;35m|[m [35m|[m [33mbe3e7ed[m added background beams to verification pages
+[1;35m|[m * [33m|[m [33m|[m [1;35m|[m [35m|[m [33m4f38cf0[m refractored protected route
+[1;35m|[m * [33m|[m [33m|[m [1;35m|[m [35m|[m [33m5bf6fdb[m added check for null values
+[1;35m|[m * [33m|[m [33m|[m [1;35m|[m [35m|[m [33ma8291fd[m minor changes
+[1;35m|[m * [33m|[m [33m|[m [1;35m|[m [35m|[m [33m07e659f[m added emal verification for github signi

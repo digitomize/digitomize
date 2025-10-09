@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { Avatar } from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
+import Loader from "../components/Loader"; // 👈 import your loader
 
 const ImageUploader = ({ image, setFormData }) => {
   const [selectedImage, setSelectedImage] = useState(null);
+  const [loading, setLoading] = useState(false); // 👈 new loading state
 
   // update the image state in form data
   const setImage = async (file) => {
-    // const binaryData = await getBinaryData(file)
     let name = "picture";
     setFormData((prevData) => ({
       ...prevData,
@@ -18,9 +19,13 @@ const ImageUploader = ({ image, setFormData }) => {
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setSelectedImage(file);
-      const { name } = event.target;
-      setImage(file);
+      setLoading(true); // start loading
+      setTimeout(() => {
+        setSelectedImage(file);
+        const { name } = event.target;
+        setImage(file);
+        setLoading(false); // stop loading
+      }, 1000); // simulate loading (you can remove this delay)
     }
   };
 
@@ -28,14 +33,27 @@ const ImageUploader = ({ image, setFormData }) => {
     event.preventDefault();
     const file = event.dataTransfer.files[0];
     if (file) {
-      setSelectedImage(file);
-      setImage(file);
+      setLoading(true);
+      setTimeout(() => {
+        setSelectedImage(file);
+        setImage(file);
+        setLoading(false);
+      }, 1000);
     }
   };
 
   const handleDragOver = (event) => {
     event.preventDefault();
   };
+
+  // 👇 Show loader while uploading
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center w-full h-40 border-2 border-dashed border-gray-300 rounded-lg">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <div className="flex gap-3 w-full min-h-24 max-w-lg max-phone:flex-col-reverse items-center phone:flex-row-reverse">
@@ -55,8 +73,9 @@ const ImageUploader = ({ image, setFormData }) => {
         />
         <p className="text-gray-500">Drag & Drop or Click to Upload Image</p>
       </label>
+
       {selectedImage ? (
-        <div className="">
+        <div>
           <Avatar
             variant="rounded"
             src={URL.createObjectURL(selectedImage)}
@@ -77,7 +96,7 @@ const ImageUploader = ({ image, setFormData }) => {
             <PersonIcon
               sx={{ width: 100, height: 96, padding: 0 }}
               color="primary"
-            ></PersonIcon>
+            />
           )}
         </div>
       )}
