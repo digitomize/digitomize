@@ -238,3 +238,19 @@ function UserDashBoardCarrer() {
 }
 
 export default UserDashBoardCarrer;
+import { useEffect } from "react";
+import { useOutletContext } from "react-router-dom";
+
+function Homepage() {
+  const { setIsLoading } = useOutletContext();
+
+  useEffect(() => {
+    setIsLoading(true); // show loader
+    const timer = setTimeout(() => setIsLoading(false), 500); // hide after ready
+    return () => clearTimeout(timer);
+  }, [setIsLoading]);
+
+  return <div>Homepage Content</div>;
+}
+
+export default Homepage;

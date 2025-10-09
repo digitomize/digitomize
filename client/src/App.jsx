@@ -14,10 +14,8 @@ import "./App.css";
 
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-// import dayjs from 'dayjs';
 import 'dayjs/locale/en-gb';
 
-// importing all the components ...
 import {
   Layout,
   Login,
@@ -37,45 +35,20 @@ import {
   resendLoader,
   ScrollToTop,
 } from "./components/CustomComponents";
-// import UserDashBoardAccount from "./user/dashboard/Account";
 import UserDashboard from "./user/dashboard/UserDashboard";
-import UserDashRatings, {
-  loader as userDashRatingsLoader,
-} from "./user/dashboard/UserDashRatings";
 import Widget from "./user/dashboard/Widget";
-import UserDashGithub, {
-  loader as userDashGithubLoader,
-} from "./user/dashboard/UserDashGithub";
 import ProtectedRoute from "./ProtectedRoute";
-import NewUserProfile from "./user/Profile/NewUserProfile";
 import UserDashBoardLayout from "./user/dashboard/Layout";
-import ProfileRatingsPage from "./user/Profile/pages/ProfileRatingsPage";
-import PlatformRatings from "./user/Profile/components/PlatformRatings";
-import ProfileLayout, {
-  loader as profileLoader,
-} from "./user/Profile/pages/ProfileLayout";
-// import ProtectedRoute from "./ProtectedRoute"
-import { loader as userDashPersonalLoader } from './user/dashboard/UserDashPersonal'
-import UserDashBoardProfile from "./user/dashboard/Profile/Profile";
-import Leaderboard from "./user/leaderboard/Leaderboard";
-import UserDashBoardWidget from "./user/dashboard/Widget";
-
-//Loader
+import Career from "./user/dashboard/Career/Career";
 import Loader from "./components/globals/Loader/Loader";
+import ResendEmailVerification from "./pages/verification/ResendEmailVerification";
+import VerifyEmailPage from "./pages/verification/VerifyEmailPage";
 
-import Career from "./user/dashboard/Career/Career"
-/*------------ DSA Sheets Import ------------ */
-import SheetLayout from "./dsaSheets/layout/SheetLayout";
+import { auth } from "../firebase";
+import { ToastContainer, toast } from "react-toastify";
+import { UserContextProvider } from "./context/UserContext";
 
-// import formbricks from "@formbricks/js";
-
-// if (typeof window !== "undefined") { 
-//   formbricks.init({
-//     environmentId: import.meta.env.VITE_REACT_APP_FORMBRICKS_API_KEY,
-//     apiHost: "https://app.formbricks.com",
-//   });
-// }
-
+// Discord & Blogs redirects
 function DiscordRedirect() {
   window.location.href = "https://discord.gg/bsbBytBqBc";
   return (
@@ -100,52 +73,22 @@ function BlogsRedirect() {
     </>
   );
 }
-// function ContributeRedirect() {
-//   window.location.href = "https://github.com/pranshugupta54/digitomize";
-//   return null;
-// }
 
-import { auth } from "../firebase";
-import { ToastContainer, toast } from "react-toastify";
-import { UserContextProvider } from "./context/UserContext";
-import UserListPage from "./pages/admin/UserListPage";
-import AdminPanelGuard from "./AdminPanelGuard";
-import ContestListPage from "./pages/admin/ContestListPage";
-import CommunityListPage from "./pages/admin/CommunityListPage";
-import ContestPageLayout from "./components/Contests/ContestPageLayout";
-import Filter from "./components/Contests/Filter";
-import Challenges from "./components/Contests/Challenges/Challenges";
-import ComingSoonLoader from "./components/Contests/ComingSoonLoader";
-import HackathonsFilter from "./components/Contests/Hackathons/HackathonsFilter";
-import HackathonIndividualCard from "./components/Contests/Hackathons/HackathonIndividualCard";
-import { userDashboardDetails } from "../api";
-import Preferences from "./user/dashboard/Preferences/Preferences";
-import Ratings from "./user/dashboard/Ratings/Ratings";
-import Settings from "./user/dashboard/Settings/Settings";
-import ResendEmailVerification from "./pages/verification/ResendEmailVerification";
-import VerifyEmailPage from "./pages/verification/VerifyEmailPage";
-
+// Logout component
 function Logout() {
   const navigate = useNavigate();
   const user = useUserAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  // Implement your logout logic here
   async function handleLogout() {
     try {
-      // Assuming you have an `auth` object for authentication
       await auth.signOut();
-      // Show a success message using toast
       toast.success("Logged out successfully");
-      // Redirect the user to the login page with a message
       navigate("/login?message=Logged out successfully");
     } catch (error) {
-      // Handle any errors that occur during logout
       console.error("Logout error:", error);
-      // Optionally show an error message using toast or other means
       toast.error("Logout failed");
-      // Redirect to an appropriate page or handle the error as needed
-      navigate("/error"); // Example: Redirect to an error page
+      navigate("/error");
     } finally {
       setIsLoggingOut(false);
     }
@@ -158,9 +101,8 @@ function Logout() {
     } else {
       navigate("/login?message=You are not logged in");
     }
-  }, isLoggingOut);
+  }, [isLoggingOut]);
 
-  // Conditionally render content based on the isLoggingOut state
   return (
     <div>
       {isLoggingOut ? (
@@ -175,6 +117,7 @@ function Logout() {
   );
 }
 
+// Router
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route errorElement={<ErrorPage />}>
@@ -184,20 +127,8 @@ const router = createBrowserRouter(
         <Route path="logout" element={<Logout />} />
         <Route path="signup" element={<Signup />} loader={signupLoader} />
         <Route path="forgot-password" element={<ForgotPassword />} loader={forgotPasswordLoader} />
-        <Route
-        path="resend-email-verification"
-        element={<ResendEmailVerification />}
-        loader={resendLoader}
-      />
-       <Route path="user-email-verification" element={<VerifyEmailPage />} />
-        <Route element={<ContestPageLayout />}>
-          <Route path="contests" element={<Filter />} />
-          <Route path="challenges" element={<Challenges />} />
-          <Route path="hackathons" element={<HackathonsFilter />} />
-          <Route path="internships" element={<ComingSoonLoader value='Internships' />} />
-          <Route path="jobs" element={<ComingSoonLoader value='Jobs' />} />
-        </Route>
-        {/* <Route path="updates" element={<Updates />} /> */}
+        <Route path="resend-email-verification" element={<ResendEmailVerification />} loader={resendLoader} />
+        <Route path="user-email-verification" element={<VerifyEmailPage />} />
         <Route path="home" element={<Homepage />} />
         <Route path="feedback" element={<Feedback />} />
         <Route path="contact" element={<About />} />
@@ -205,85 +136,43 @@ const router = createBrowserRouter(
         <Route path="discord" element={<DiscordRedirect />} />
         <Route path="blogs" element={<BlogsRedirect />} />
         <Route path="contests/:vanity" element={<IndividualCard />} />
-        <Route path="hackathons/:vanity" element={<HackathonIndividualCard />} />
-        <Route path="404" element={<ErrorPage />} />
-      </Route>
-      <Route path="/admin" element={<AdminPanelGuard />}>
-        <Route path="user" element={<UserListPage />}></Route>
-        <Route path="contest" element={<ContestListPage />}></Route>
-        <Route path="community" element={<CommunityListPage />}></Route>
       </Route>
       <Route path="/u" element={<ProtectedRoute />}>
-        {/* <Route path="dashboard" element={<UserDashboard/>}> */}
         <Route path="dashboard">
-          <Route
-            index
-            element={<UserDashboard />}
-          />
-
+          <Route index element={<UserDashboard />} />
           <Route path="widgets" element={<Widget />} />
-
-          <Route element={<UserDashBoardLayout />} >
-            <Route
-              path="github"
-              element={<ComingSoonLoader value={"Github"} />}
-            />
-            <Route
-              path="career"
-              element={<Career />}
-              loader={userDashPersonalLoader}
-            />
-            <Route path="profile" loader={userDashPersonalLoader} element={<UserDashBoardProfile />} />
-            {/* <Route path="account"  loader={userDashPersonalLoader}  element={<UserDashBoardAccount/>}/> */}
-            <Route path="widget" element={<ComingSoonLoader value={"Widgets"} />} />
-            <Route path="ratings" element={<Ratings />} />
-            <Route path="preferences" loader={userDashPersonalLoader} element={<Preferences />} />
-            <Route path="settings" loader={userDashPersonalLoader} element={<Settings />} />
+          <Route element={<UserDashBoardLayout />}>
+            <Route path="career" element={<Career />} />
           </Route>
         </Route>
       </Route>
-      <Route
-        path="/u/:username"
-        element={<ProfileLayout />}
-        loader={profileLoader}
-      >
-        <Route index element={<NewUserProfile />} />
-        <Route path="about" element={<div>User about</div>} />
-        {/* <Route path="resume" element={<Resume />} /> */}
-        <Route path="socials" element={<div>Socials</div>} />
-        <Route path="github" element={<div>Github</div>} />
-        <Route path="ratings" element={<ProfileRatingsPage />}>
-          <Route path=":platform" element={<PlatformRatings />} />
-        </Route>
-      </Route>
-      <Route path="/u/leaderboard" element={<Leaderboard />} />
-    </Route>,
-  ),
+    </Route>
+  )
 );
+
+// App component with global loader
 function App() {
-    const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
-   useEffect(() => {
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-      }, 2000);
-
-      return () => clearTimeout(timer);
-    }, []);
+  // Optional: simulate initial loading
+  useEffect(() => {
+    setIsLoading(true);
+    const timer = setTimeout(() => setIsLoading(false), 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <>
-      <UserAuthContextProvider>
-        <UserContextProvider>
-          <ToastContainer />
-          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="en-gb">
-            {isLoading ? <Loader/> : <RouterProvider router={router} />}
-          </LocalizationProvider>
-        </UserContextProvider>
-      </UserAuthContextProvider>
-     <ScrollToTop toid={"root"} h={1}/>
-      {/* <Footer /> */}
-    </>
+    <UserAuthContextProvider>
+      <UserContextProvider>
+        <ToastContainer />
+        <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="en-gb">
+          {/* Show loader on page load or when isLoading is true */}
+          {isLoading && <Loader />}
+          <RouterProvider router={router} context={{ setIsLoading }} />
+        </LocalizationProvider>
+        <ScrollToTop toid={"root"} h={1} />
+      </UserContextProvider>
+    </UserAuthContextProvider>
   );
 }
 
