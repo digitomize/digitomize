@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import formbricks from "@formbricks/js/website";
 
 const handleClick = () => {
@@ -69,18 +70,31 @@ const platforms = [
   "atcoder",
 ];
 function Filter() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [contestsData, setContestsData] = useState([]);
-  const [selectedPlatforms, setSelectedPlatforms] = useState([]);
+  const [selectedPlatforms, setSelectedPlatforms] = useState(() => {
+    const host = searchParams.get("host");
+    return host ? host.split(",") : [];
+  });
   const [open, setOpen] = useState(false);
   const [range, setRange] = useState([0, 0]);
   const [maxValue, setMaxValue] = useState(Number);
+
   useEffect(() => {
+    // Update URL query params
+    const host = selectedPlatforms.join(",");
+    if (host) {
+      setSearchParams({ host });
+    } else {
+      setSearchParams({});
+    }
+
     // Fetch data from the backend API
     const selectedPlatformsParam = selectedPlatforms.join(",");
     const url = selectedPlatformsParam
       ? `${backendUrl}/contests?host=${selectedPlatformsParam}`
       : `${backendUrl}/contests`;
-      
+
     fetch(url)
       .then((response) => response.json())
       .then((data) => {
@@ -95,7 +109,7 @@ function Filter() {
         setContestsData(data.results);
       })
       .catch((error) => console.error("Error fetching data:", error));
-  }, [selectedPlatforms]);
+  }, [selectedPlatforms, setSearchParams]);
 
   const handleDelete = (value) => {
     let newSelectedParams = selectedPlatforms.filter(
