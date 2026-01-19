@@ -78,7 +78,7 @@ const ResendEmailVerification = () => {
                   className="absolute inset-0 w-full h-full transition-all duration-200 ease-in-out delay-100 bg-[#4285f4] rounded-md opacity-0 group-hover:opacity-100"
                 />
                 <span className="relative text-black transition-colors duration-200 ease-in-out delay-100 group-hover:text-white">
-                 {btnState ? 'Sending...' : 'Resend Email'}
+                 {btnState ? "Sending..." : "Resend Email"}
                 </span>
               </button>
         </div>

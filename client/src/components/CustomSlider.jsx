@@ -33,6 +33,7 @@ export default function CustomSlider({ setRange, maxValue }) {
             onChange={handleChange}
             valueLabelDisplay="auto"
             getAriaValueText={valuetext}
+            disableSwap
           />
         </Box>
       </div>
