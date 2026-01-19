@@ -35,7 +35,7 @@ import {
 } from "../AllAssets";
 import Contests from "../Contests";
 import { Element } from "react-scroll";
-import CustomSlider from "../CustomSlider";
+import DurationDropdown from "../DurationDropdown";
 const backendUrl = import.meta.env.VITE_REACT_APP_BACKEND_URL;
 const MenuProps = {
   PaperProps: {
@@ -182,7 +182,7 @@ function Filter() {
             </Select>
           </FormControl>
         </div>
-        <CustomSlider setRange={setRange} maxValue={maxValue} />
+        <DurationDropdown setRange={setRange} maxValue={maxValue} />
       </Element>
       <Element name="contests" className="container mx-auto contests-container z-[1]">
         {contestsData.length ? (
