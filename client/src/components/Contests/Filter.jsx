@@ -91,9 +91,11 @@ function Filter() {
 
     // Fetch data from the backend API
     const selectedPlatformsParam = selectedPlatforms.join(",");
-    const url = selectedPlatformsParam
-      ? `${backendUrl}/contests?host=${selectedPlatformsParam}`
-      : `${backendUrl}/contests`;
+    // Fetch data from the backend API
+    const url = new URL(`${backendUrl}/contests`);
+    if (selectedPlatforms.length > 0) {
+      url.searchParams.set("host", selectedPlatforms.join(","));
+    }
 
     fetch(url)
       .then((response) => response.json())
@@ -203,10 +205,10 @@ function Filter() {
           <>
             <p className="mx-auto text-center mt-4 text-xl">
               Have a favorite contest platform we're missing? {" "} Join our <a href="https://digitomize.com/discord" target="_blank" rel="noopener noreferrer" className="text-digitomize-bg">Discord</a> or <button className="text-digitomize-bg" onClick={handleClick}>
-              click here
-            </button> and let us know!
+                click here
+              </button> and let us know!
             </p>
-            
+
             <Contests contests={contestsData} range={range} />
           </>
         ) : (

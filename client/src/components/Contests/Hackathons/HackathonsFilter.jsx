@@ -1,6 +1,20 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import formbricks from "@formbricks/js/website";
 import comingSoonSvg from "@assets/comming_soon.svg";
+import {
+  Chip,
+  Box,
+  FormControl,
+  InputLabel,
+  OutlinedInput,
+  Select,
+  MenuItem,
+  ListItemText,
+  ListItemIcon,
+  Skeleton,
+} from "@mui/material";
+import { devfolio, devpost, unstop } from "../../AllAssets";
 
 
 const handleClick = () => {
@@ -13,15 +27,57 @@ if (typeof window !== "undefined") {
   });
 }
 import { MetaData } from "../../CustomComponents";
-import {
-  Skeleton,
-} from "@mui/material";
+
 import Hackathons from "./Hackathons";
 import { Element } from "react-scroll";
 const backendUrl = import.meta.env.VITE_REACT_APP_BACKEND_URL;
 
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: "none",
+      width: 250,
+      backgroundColor: "#252525",
+      color: "white",
+      borderTopLeftRadius: "1px",
+      borderTopRightRadius: "1px",
+      borderBottomLeftRadius: "10px",
+      borderBottomRightRadius: "10px",
+    },
+  },
+};
+
+const platformsIcon = [devfolio, devpost, unstop];
+const platforms = ["devfolio", "devpost", "unstop"];
+
 function HackathonsFilter() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [hackathonsData, setHackathonsData] = useState([]);
+  const [selectedPlatforms, setSelectedPlatforms] = useState(() => {
+    const host = searchParams.get("host");
+    return host ? host.split(",") : [];
+  });
+  const [open, setOpen] = useState(false);
+
+  const handleDelete = (value) => {
+    let newSelectedParams = selectedPlatforms.filter(
+      (platform) => platform != value,
+    );
+    setSelectedPlatforms(newSelectedParams);
+  };
+  const handleChange = (e) => {
+    setSelectedPlatforms(e.target.value);
+    setOpen(!open);
+  };
+
+  useEffect(() => {
+    const host = selectedPlatforms.join(",");
+    if (host) {
+      setSearchParams({ host });
+    } else {
+      setSearchParams({});
+    }
+  }, [selectedPlatforms, setSearchParams]);
   useEffect(() => {
     // Fetch data from the backend API
     const url = `${backendUrl}/hackathons`;
@@ -37,6 +93,77 @@ function HackathonsFilter() {
   return (
     <>
       <MetaData path="hackathons" />
+      <div className="phone:mt-8 flex lg:flex-row max-lg:flex-col justify-between mx-auto lg:bg-cardsColor py-3 px-2 w-[90%] rounded-xl items-center">
+        <div
+          className={"filter-div w-fit self-center bg-cardsColor relative rounded-xl"}
+        >
+          <FormControl
+            variant="filled"
+            sx={{ m: 1, minWidth: 300 }}
+            className={"filter bg-filter rounded-lg platform-container max-sm:justify-center"}
+          >
+            <InputLabel
+              variant="filled"
+              id="platform-select-label"
+              shrink={selectedPlatforms.length == 0 ? false : true}
+            >
+              {selectedPlatforms.length == 0 ? "Platform" : ""}
+            </InputLabel>
+            <Select
+              labelId="platform-select-label"
+              id="platform-select"
+              open={open}
+              multiple
+              value={selectedPlatforms}
+              onClick={!open ? () => setOpen(true) : () => setOpen(false)}
+              onChange={handleChange}
+              input={<OutlinedInput id="select-multiple-chip" label="" />}
+              renderValue={(selected) => (
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                  {selected?.map((value) => (
+                    <Chip
+                      key={value}
+                      label={
+                        <span style={{ display: "flex", alignItems: "center" }}>
+                          <img
+                            src={platformsIcon[platforms.indexOf(value)]}
+                            alt={value}
+                            style={{
+                              width: "20px",
+                              height: "20px",
+                              marginRight: "5%",
+                            }}
+                          />
+                          {value}
+                        </span>
+                      }
+                      onDelete={() => handleDelete(value)}
+                    />
+                  ))}
+                </Box>
+              )}
+              MenuProps={MenuProps}
+            >
+              {platforms.map((platform, idx) => (
+                <MenuItem key={platform} value={platform}>
+                  <ListItemIcon>
+                    <img
+                      src={platformsIcon[idx]}
+                      alt="a"
+                      style={{
+                        width: "20px",
+                        height: "20px",
+                        marginRight: "5%",
+                      }}
+                    />
+                  </ListItemIcon>
+                  <ListItemText primary={platform} />
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </div>
+      </div>
       <Element name="hackathons" className="container mx-auto contests-container z-[1]">
         {hackathonsData.length ? (
           <>
@@ -54,11 +181,11 @@ function HackathonsFilter() {
                   <h2 className="lg:text-3xl md:text-2xl text-xl text-center mx-auto">No Hackathons Found</h2>
                 </div>
               </>
-          ) : (
-            <>
-              <Hackathons hackathons={hackathonsData} />
-            </>
-          )}
+            ) : (
+              <>
+                <Hackathons hackathons={hackathonsData} />
+              </>
+            )}
 
           </>
         ) : (
