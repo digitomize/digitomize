@@ -23,14 +23,42 @@ const ListItem = styled("li")(({ theme }) => ({
 }));
 
 
+const DEFAULT_USER = {
+  personal_data: {
+    skills: [],
+    username: "",
+    name: "",
+    resume: "",
+    picture: "",
+    phoneNumber: {
+      data: "",
+      showOnWebsite: true,
+    },
+    dateOfBirth: {
+      data: "",
+      showOnWebsite: true,
+    },
+    bio: {
+      data: "",
+      showOnWebsite: true,
+    },
+    education: [],
+  },
+  social: {
+    linkedin: "",
+    twitter: "",
+    instagram: "",
+  },
+};
+
 export async function loader() {
   try {
     const res = await userDashboardDetails();
-    // Use optional chaining and fallback to empty object
-    return res?.data || { personal_data: {}, social: {} };
+    // Use optional chaining and fallback to well-formed default object
+    return res?.data || DEFAULT_USER;
   } catch (err) {
     console.error(err);
-    return { personal_data: {}, social: {} };
+    return DEFAULT_USER;
   }
 }
 
