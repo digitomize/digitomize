@@ -22,13 +22,15 @@ const ListItem = styled("li")(({ theme }) => ({
   margin: theme.spacing(0.5),
 }));
 
+
 export async function loader() {
   try {
     const res = await userDashboardDetails();
-    return res.data;
+    // Use optional chaining and fallback to empty object
+    return res?.data || { personal_data: {}, social: {} };
   } catch (err) {
     console.error(err);
-    return null;
+    return { personal_data: {}, social: {} };
   }
 }
 
@@ -470,8 +472,9 @@ export default function UserDashPersonal() {
                 onClick={handleSubmit}
                 disabled={isDisabled}
                 type="submit"
-                className={`text-black bg-white font-medium rounded-lg  text-xl  md:text-3xl   px-8 py-3 text-center ${isDisabled ? "cursor-not-allowed opacity-20" : null
-                  }`}
+                className={`text-black bg-white font-medium rounded-lg  text-xl  md:text-3xl   px-8 py-3 text-center ${
+                  isDisabled ? "cursor-not-allowed opacity-20" : null
+                }`}
               >
                 {isDisabled ? "Updating..." : "Update"}
               </button>
