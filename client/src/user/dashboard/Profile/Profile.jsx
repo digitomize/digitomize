@@ -1,9 +1,9 @@
-import React from 'react'
-import ImageUploader from '../../../components/ImageUploader'
-import { useLoaderData } from 'react-router-dom';
-import { useState } from 'react';
-import { submitUserFormData } from '../../../../api';
-import { toast, ToastContainer } from 'react-toastify';
+import React from "react";
+import ImageUploader from "../../../components/ImageUploader";
+import { useLoaderData } from "react-router-dom";
+import { useState } from "react";
+import { submitUserFormData } from "../../../../api";
+import { toast, ToastContainer } from "react-toastify";
 import BasicInfo from "./BasicInfo";
 import GenderAndDOB from "./GenderAndDOB";
 import SubmitBtn from "./SubmitBtn";
@@ -13,23 +13,24 @@ function UserDashBoardProfile() {
   const { personal_data, social } = useLoaderData();
   const [isDisabled, setIsDisabled] = useState(false);
   const [formData, setFormData] = useState({
-    email: personal_data.email,
-    username: personal_data.username,
-    name: personal_data.name || "",
-    picture: personal_data.picture,
+    email: personal_data?.email || "",
+    username: personal_data?.username || "",
+    name: personal_data?.name || "",
+    picture: personal_data?.picture || "",
     dateOfBirth: {
-      data: personal_data.dateOfBirth.data || "",
-      showOnWebsite: personal_data.dateOfBirth.showOnWebsite || true,
+      data: personal_data?.dateOfBirth?.data || "",
+      showOnWebsite: personal_data?.dateOfBirth?.showOnWebsite ?? true,
     },
     bio: {
-      data: personal_data.bio.data || "",
-      showOnWebsite: personal_data.bio.showOnWebsite || true,
+      data: personal_data?.bio?.data || "",
+      showOnWebsite: personal_data?.bio?.showOnWebsite ?? true,
     },
     phoneNumber: {
-      data: personal_data.phoneNumber.data || "",
-      showOnWebsite: personal_data.phoneNumber.showOnWebsite || true,
+      data: personal_data?.phoneNumber?.data || "",
+      showOnWebsite: personal_data?.phoneNumber?.showOnWebsite ?? true,
     },
   });
+
   const handleInputChangeObjData = (event) => {
     const { name, value } = event.target;
     setFormData((prevData) => ({
@@ -78,38 +79,46 @@ function UserDashBoardProfile() {
         console.error(err);
         setIsDisabled(false);
       });
-    }
-    const dobChange = (date) => {
-      setFormData((prevData) => ({
-          ...prevData,
-          dateOfBirth: {
-              ...prevData.dateOfBirth,
-              data: dayjs(date),
-          },
-
-      }));
+  }
+  const dobChange = (date) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      dateOfBirth: {
+        ...prevData.dateOfBirth,
+        data: dayjs(date),
+      },
+    }));
     // console.log(res);
   };
   return (
     <>
-      <MetaData path="u/dashboard/profile"/>
+      <MetaData path="u/dashboard/profile" />
       <ToastContainer />
       <div className="bg-dashboardDarkColor font-['Geist']">
         <div className="flex justify-between items-center min-h-[40px]">
           <div className="flex flex-shrink gap-2 mr-4 items-center min-w-0">
-            <p className="truncate font-medium text-gray-200 text-3xl max-w-[600px]">Profile</p>
+            <p className="truncate font-medium text-gray-200 text-3xl max-w-[600px]">
+              Profile
+            </p>
           </div>
         </div>
 
+        <form>
+          <BasicInfo
+            formData={formData}
+            setFormData={setFormData}
+            handleInputChange={handleInputChange}
+            handleInputChangeObjData={handleInputChangeObjData}
+          />
 
-       
-       <form >
-       <BasicInfo formData={formData} setFormData={setFormData} handleInputChange={handleInputChange} handleInputChangeObjData={handleInputChangeObjData}  />
-        
-        <GenderAndDOB formData={formData}  handleInputChange={handleInputChangeObjData} dobChange={dobChange}/>
-        
-        <SubmitBtn handleSubmit={handleSubmit}/>
-       </form>
+          <GenderAndDOB
+            formData={formData}
+            handleInputChange={handleInputChangeObjData}
+            dobChange={dobChange}
+          />
+
+          <SubmitBtn handleSubmit={handleSubmit} />
+        </form>
 
         {/* <div className="mt-8 flex flex-col xl:flex-row gap-8 xl:gap-20">
           <div className="flex-1 mt-8 ml-4 xl:ml-0">
@@ -287,7 +296,6 @@ function UserDashBoardProfile() {
             </div>
           </div>
         </div> */}
-
       </div>
     </>
   );
