@@ -22,34 +22,26 @@ import Marquee from "react-fast-marquee";
 import axios from "axios";
 import { useState, useEffect } from "react";
 export default function SectionOne() {
-  const [quote, setQuote] = useState({
-    text: "First, solve the problem. Then, write the code.",
-    author: "John Johnson",
-  });
+  const quotes = [
+    {
+      text: "First, solve the problem. Then, write the code.",
+      author: "John Johnson",
+    },
+    {
+      text: "The best way to predict the future is to invent it.",
+      author: "Alan Kay",
+    },
+    {
+      text: "Code is like humor. When you have to explain it, it’s bad.",
+      author: "Cory House",
+    },
+    { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+  ];
+  const [quote, setQuote] = useState(quotes[0]);
   useEffect(() => {
-    const fetchQuote = async () => {
-      try {
-        const response = await axios.get(
-          "https://api.allorigins.win/get?url=" +
-            encodeURIComponent("https://zenquotes.io/api/random"),
-        );
-
-        const data = JSON.parse(response.data.contents);
-
-        if (data && data[0]) {
-          setQuote({
-            text: data[0].q, // ZenQuotes uses 'q' for the quote
-            author: data[0].a, // ZenQuotes uses 'a' for the author
-          });
-        }
-      } catch (error) {
-        setQuote({
-          text: "First, solve the problem. Then, write the code.",
-          author: "John Johnson",
-        });
-      }
-    };
-    fetchQuote();
+    // Pick a random quote from our local array on load
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    setQuote(randomQuote);
   }, []);
 
   const { user } = useUserAuth();
@@ -203,7 +195,7 @@ export default function SectionOne() {
                 className="max-md:w-36 md:w-44"
                 src={digitalOcean}
                 draggable={false}
-                alt="microsoft"
+                alt="DigitalOcean"
               />
             </a>
             <a href="https://www.microsoft.com/en-us/startups">
