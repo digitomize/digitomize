@@ -1,28 +1,24 @@
 import { Link } from "react-scroll";
-
 import Typewriter from "typewriter-effect";
-
 import Filter from "./Contests/Filter";
 import ScrollToTop from "./globals/ScrollToTop";
 
 function Home() {
   return (
     <div className="container flex flex-col mx-auto scroll-smooth">
+      {/* <------ HERO SECTION START ------> */}
       <div className="button-container scroll-smooth h-[85vh] flex flex-col justify-center items-center z-[1] max-md:h-[80vh] max-md:mb-12 ">
-        {/* <Typography variant="h1" align="center"> */}
         <h1 className="font-['Outfit'] text-center mt-0 md:text-8xl font-extrabold tracking-wide lowercase text-white max-md:text-6xl">
           Your Ultimate Contest List
         </h1>
-        {/* </Typography> */}
 
         <p className="text-center text-2xl font-light mb-8 max-md:text-4xl">
           <Typewriter
             options={{ loop: true, delay: 100 }}
             onInit={(typewriter) => {
               typewriter
-                .typeString("#include \"contests/upcoming\"")
+                .typeString('#include "contests/upcoming"')
                 .pauseFor(10000)
-
                 .start();
             }}
           />
@@ -44,7 +40,9 @@ function Home() {
           </button>
         </Link>
       </div>
-      {/* <------ Filter for Contest | STARTS------> */}
+      {/* <------ HERO SECTION END ------> */}
+
+      {/* <------ Filter for Contest | STARTS ------> */}
       <Filter />
       <div className="divider"></div>
       <ScrollToTop toid={"allContests"} h={1} />
