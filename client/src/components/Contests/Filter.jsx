@@ -37,20 +37,6 @@ import Contests from "../Contests";
 import { Element } from "react-scroll";
 import CustomSlider from "../CustomSlider";
 const backendUrl = import.meta.env.VITE_REACT_APP_BACKEND_URL;
-const MenuProps = {
-  PaperProps: {
-    style: {
-      maxHeight: "none",
-      width: 250,
-      backgroundColor: "#252525",
-      color: "white",
-      borderTopLeftRadius: "1px",
-      borderTopRightRadius: "1px",
-      borderBottomLeftRadius: "10px",
-      borderBottomRightRadius: "10px",
-    },
-  },
-};
 
 const platformsIcon = [
   leetcode,
@@ -107,6 +93,25 @@ function Filter() {
     setSelectedPlatforms(e.target.value);
     setOpen(!open);
   };
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  const MenuProps = {
+    PaperProps: {
+      onMouseEnter: handleOpen,
+      onMouseLeave: handleClose,
+      style: {
+        maxHeight: "none",
+        width: 250,
+        backgroundColor: "#252525",
+        color: "white",
+        borderTopLeftRadius: "1px",
+        borderTopRightRadius: "1px",
+        borderBottomLeftRadius: "10px",
+        borderBottomRightRadius: "10px",
+      },
+    },
+  };
   return (
     <>
       <MetaData path="contests" />
@@ -119,6 +124,8 @@ function Filter() {
             variant="filled"
             sx={{ m: 1, minWidth: 300 }}
             className={"filter bg-filter rounded-lg platform-container max-sm:justify-center"} // to make it fixed while scroll add class "fixed" on condition "isFixed"
+            onMouseEnter={handleOpen}
+            onMouseLeave={handleClose}
           >
             <InputLabel
               variant="filled"
@@ -133,7 +140,8 @@ function Filter() {
               open={open}
               multiple
               value={selectedPlatforms}
-              onClick={!open ? () => setOpen(true) : () => setOpen(false)}
+              onOpen={handleOpen}
+              onClose={handleClose}
               onChange={handleChange}
               input={<OutlinedInput id="select-multiple-chip" label="" />}
               renderValue={(selected) => (
