@@ -1,88 +1,92 @@
 import https from "https";
 
-async function codeforces_u (handle) {
-  if (!handle) {
-    return null;
-  }
-
-  const url = `https://codeforces.com/api/user.info?handles=${handle}`;
-  // const url2 = `https://codeforces.com/api/user.rating?handle=${handle}`;
-
+function fetchJson(url) {
   return new Promise((resolve, reject) => {
-    const request = https.get(url, (response) => {
+    https.get(url, (response) => {
       let data = "";
-
       response.on("data", (chunk) => {
         data += chunk;
       });
-
       response.on("end", () => {
         try {
-          const userInfo = JSON.parse(data);
-          resolveUserInfo(userInfo, resolve, reject);
+          resolve(JSON.parse(data));
         } catch (error) {
-          console.log("Error parsing JSON:", error);
-          resolve({});
+          resolve(null);
         }
       });
-    });
-
-    request.on("error", (error) => {
-      console.log("Error getting user info:", error);
-      reject(error);
+    }).on("error", (error) => {
+      resolve(null);
     });
   });
 }
 
-async function resolveUserInfo (userInfo, resolve, reject) {
-  if (userInfo.status === "OK" && userInfo.result.length > 0) {
-    const handle = userInfo.result[0].handle;
-    const rating = userInfo.result[0].rating;
-    const rank = userInfo.result[0].rank;
+async function codeforces_u (handle) {
+  if (!handle) {
+    return null;
+  }
+  try {
+    const infoUrl = `https://codeforces.com/api/user.info?handles=${handle}`;
+    const ratingUrl = `https://codeforces.com/api/user.rating?handle=${handle}`;
+    const statusUrl = `https://codeforces.com/api/user.status?handle=${handle}`;
 
-    // Fetching additional data from url2
-    const url2 = `https://codeforces.com/api/user.rating?handle=${handle}`;
-    const request2 = https.get(url2, (response2) => {
-      let data2 = "";
+    const [userInfo, userRatingInfo, userStatusInfo] = await Promise.all([
+      fetchJson(infoUrl),
+      fetchJson(ratingUrl),
+      fetchJson(statusUrl),
+    ]);
 
-      response2.on("data", (chunk2) => {
-        data2 += chunk2;
-      });
+    if (!userInfo || userInfo.status !== "OK" || userInfo.result.length === 0) {
+      return null;
+    }
 
-      response2.on("end", () => {
-        try {
-          const userRatingInfo = JSON.parse(data2);
-          const attendedContestsCount = userRatingInfo.result.length;
+    const userObj = userInfo.result[0];
+    const handleName = userObj.handle;
+    const rating = userObj.rating || 0;
+    const rank = userObj.rank || "none";
 
-          resolve({
-            handle,
-            rating,
-            rank,
-            attendedContestsCount, // Add attendedContestsCount here
-          });
-        } catch (error) {
-          console.log("Error parsing JSON from url2:", error);
-          resolve({
-            handle,
-            rating,
-            rank,
-            attendedContestsCount: 0,
-          });
+    let attendedContestsCount = 0;
+    let allContests = [];
+    if (userRatingInfo && userRatingInfo.status === "OK") {
+      attendedContestsCount = userRatingInfo.result.length;
+      allContests = userRatingInfo.result.map((c) => ({
+        name: c.contestName,
+        rating: c.newRating,
+        rank: String(c.rank),
+        code: String(c.contestId),
+        end_date: new Date(c.ratingUpdateTimeSeconds * 1000).toISOString(),
+      }));
+    }
+
+    let totalQuestions = 0;
+    if (userStatusInfo && userStatusInfo.status === "OK") {
+      const solvedProblems = new Set();
+      userStatusInfo.result.forEach((sub) => {
+        if (
+          sub.verdict === "OK" &&
+          sub.problem &&
+          sub.problem.contestId &&
+          sub.problem.index
+        ) {
+          solvedProblems.add(`${sub.problem.contestId}-${sub.problem.index}`);
         }
       });
-    });
+      totalQuestions = solvedProblems.size;
+    }
 
-    request2.on("error", (error) => {
-      console.log("Error getting user rating info:", error);
-      resolve({
-        handle,
-        rating,
-        rank,
-        attendedContestsCount: 0,
-      });
-    });
-  } else {
-    resolve({});
+    return {
+      handle: handleName,
+      rating,
+      rank,
+      attendedContestsCount,
+      totalQuestions,
+      easyQuestions: 0,
+      mediumQuestions: 0,
+      hardQuestions: 0,
+      allContests,
+    };
+  } catch (error) {
+    console.error("Error in codeforces_u:", error);
+    return null;
   }
 }
 
