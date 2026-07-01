@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   Chip,
   Box,
@@ -55,11 +56,38 @@ const platforms = [
   "atcoder",
 ];
 function Filter() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [contestsData, setContestsData] = useState([]);
-  const [selectedPlatforms, setSelectedPlatforms] = useState([]);
+  const [selectedPlatforms, setSelectedPlatforms] = useState(() => {
+    const platformParam = searchParams.get("platform");
+    if (platformParam) {
+      return platformParam.split(",").filter((p) => platforms.includes(p));
+    }
+    return [];
+  });
   const [open, setOpen] = useState(false);
   const [range, setRange] = useState([0, 0]);
   const [maxValue, setMaxValue] = useState(Number);
+
+  useEffect(() => {
+    const platformParam = searchParams.get("platform");
+    const newSelected = platformParam
+      ? platformParam.split(",").filter((p) => platforms.includes(p))
+      : [];
+    if (JSON.stringify(newSelected) !== JSON.stringify(selectedPlatforms)) {
+      setSelectedPlatforms(newSelected);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (selectedPlatforms.length > 0) {
+      setSearchParams({ platform: selectedPlatforms.join(",") });
+    } else {
+      searchParams.delete("platform");
+      setSearchParams(searchParams);
+    }
+  }, [selectedPlatforms, setSearchParams]);
+
   useEffect(() => {
     // Fetch data from the backend API
     const selectedPlatformsParam = selectedPlatforms.join(",");
