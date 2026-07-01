@@ -39,14 +39,14 @@ function ProfileCard({
 
   const truncatedBio = showMore ? bio : bio?.slice(0, 150);
   return (
-    <div className="rounded-2xl bg-eerie-black-2  shadow-md flex flex-col h-fit p-12 border border-jet w-full">
+    <div className="rounded-2xl bg-eerie-black-2  shadow-md flex flex-col h-fit p-6 md:p-12 border border-jet w-full">
       <div className="flex w-full justify-center">
         <img src={picture} alt="" className="rounded-full  w-[90px] h-[90px]" />
       </div>
 
       <div className="flex flex-col items-center gap-[8px] p-0">
         <div>
-          <h1 className="text-center text-3xl w-full max-w-[260px] whitespace-normal break-words px-3  md:text-5xl text-[#F0ECE5] mx-auto">{name}</h1>
+          <h1 className="text-center text-3xl w-full max-w-[320px] md:max-w-[400px] whitespace-normal break-words px-3  md:text-5xl text-[#F0ECE5] mx-auto">{name}</h1>
           <div className="badges text-center">
             <div className="badge bg-[#9ACD32] text-black mx-1">member</div>
             {role >= 4 && (

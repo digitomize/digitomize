@@ -44,7 +44,7 @@ function NewUserProfile() {
       </Helmet> */}
       <div className="flex mt-8 flex-col md:flex-row w-11/12 mx-auto pb-8">
         {/* First Column with 450px width */}
-        <div className="flex md:w-[50%]">
+        <div className="flex w-full md:w-[40%] lg:w-[35%] xl:w-[30%] md:min-w-[420px] lg:min-w-[450px]">
           <ProfileCard
             username={personal_data.username}
             name={personal_data.name}
@@ -58,7 +58,7 @@ function NewUserProfile() {
         </div>
 
         {/* Second Column with two rows */}
-        <div className="flex flex-col w-full  px-4 pt-4 md:pt-0">
+        <div className="flex flex-col w-full px-4 pt-4 md:pt-0 md:flex-1">
           {/* First Row */}
           <div className="flex flex-col md:flex-row pb-2 px-2 gap-6">
             <div

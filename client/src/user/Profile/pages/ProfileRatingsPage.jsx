@@ -65,7 +65,7 @@ function ProfileRatingsPage() {
     <>
       <div className="phone:w-10/12 mx-auto py-4">
         <div className="flex max-sm:flex-col max-phone:flex-col max-phone:mt-4">
-          <div className='flex flex-col justify-center sm:w-2/4 max-phone:w-11/12 mx-auto'>
+          <div className='flex flex-col justify-center w-full sm:w-[35%] md:w-[30%] max-phone:w-11/12 mx-auto'>
             <div className="phone:w-11/12 mx-auto">
               <Link to="..">
                 <UserCard
@@ -79,7 +79,7 @@ function ProfileRatingsPage() {
               </Link>
             </div>
           </div>
-          <div className="flex w-full justify-center">
+          <div className="flex w-full justify-center sm:flex-1">
             <div className="w-11/12 pt-12 max-phone:pt-4">
               <div className='m-auto bg-eerie-black-2 h-full w-full rounded-2xl max-phone:rounded-tr-none max-phone:rounded-tl-none shadow-md border border-jet'>
 
