@@ -117,3 +117,29 @@
 .cardsBg {
   background: #191919;
 }
+
+/* Custom Scrollbar Styles */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #333333 #111312;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111312;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 5px;
+  border: 2px solid #111312;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1584FF;
+}
+
