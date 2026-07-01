@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   AiFillStar,
   AiOutlineUsergroupAdd,
   AiFillLinkedin,
 } from "react-icons/ai";
+import { BACKEND_URL } from "../../core/utils/const.js";
 import { MetaData } from "@components/CustomComponents";
 import { Link } from "react-router-dom";
 import Contributors from "./Contributors";
@@ -12,6 +13,30 @@ import { about_us } from "./assets/assets";
 import MuiTimeline from "./Timeline";
 import { motion } from "framer-motion";
 export default function About() {
+  const [stats, setStats] = useState({
+    stars: "500+",
+    contributorsCount: "65+",
+    views: "80k+",
+    linkedin: "1100+"
+  });
+
+  useEffect(() => {
+    fetch(`${BACKEND_URL}/stats`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data) {
+          setStats({
+            stars: data.stars ? `${data.stars}+` : "500+",
+            contributorsCount: data.contributorsCount ? `${data.contributorsCount}+` : "65+",
+            views: data.views || "80k+",
+            linkedin: data.linkedin || "1100+"
+          });
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to fetch stats for about page:", err);
+      });
+  }, []);
   return (
     <>
       <MetaData path="about" />
@@ -210,7 +235,7 @@ export default function About() {
                     </svg>
                   </div>
                   <div className="stat-title">total views</div>
-                  <div className="stat-value text-secondary">80k+</div>
+                  <div className="stat-value text-secondary">{stats.views}</div>
                   {/* <div className="stat-desc">21% more than last month</div> */}
                 </div>
                 <Link
@@ -223,7 +248,7 @@ export default function About() {
                       <AiFillLinkedin className="w-8 h-8" />
                     </div>
                     <div className="stat-title">linkedin followers</div>
-                    <div className="stat-value text-secondary">1100+</div>
+                    <div className="stat-value text-secondary">{stats.linkedin}</div>
                     {/* <div className="stat-desc">21% more than last month</div> */}
                   </div>
                 </Link>
@@ -237,7 +262,7 @@ export default function About() {
                       <AiFillStar className="w-8 h-8" />
                     </div>
                     <div className="stat-title">Github Stars</div>
-                    <div className="stat-value text-secondary">500+</div>
+                    <div className="stat-value text-secondary">{stats.stars}</div>
                     {/* <div className="stat-desc">21% more than last month</div> */}
                   </div>
                 </Link>
@@ -250,7 +275,7 @@ export default function About() {
                       <AiOutlineUsergroupAdd className="w-8 h-8" />
                     </div>
                     <div className="stat-title">contributors</div>
-                    <div className="stat-value text-secondary">65+</div>
+                    <div className="stat-value text-secondary">{stats.contributorsCount}</div>
                     {/* <div className="stat-desc">21% more than last month</div> */}
                   </div>
                 </Link>

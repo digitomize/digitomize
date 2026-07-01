@@ -3,9 +3,10 @@ import Box from "@mui/joy/Box";
 import Typography from "@mui/joy/Typography";
 import Card from "@mui/joy/Card";
 import { AiFillGithub } from "react-icons/ai";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { BACKEND_URL } from "../../core/utils/const.js";
 import Marquee from "react-fast-marquee";
 import { extendTheme, CssVarsProvider } from "@mui/joy/styles";
 import { motion } from "framer-motion";
@@ -259,29 +260,19 @@ export default function Contributors() {
     },
   ];
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        "https://api.github.com/repos/digitomize/digitomize/contents/.all-contributorsrc",
-        {
-          headers: {
-            Accept: "application/vnd.github.raw",
-          },
-        },
-      );
+  const [data, setData] = useState(temp);
 
-      // Access the data from the response
-      const rawData = response.data.contributors;
-      // Set the data to state
-      setData(rawData);
-    } catch (error) {
-      // Handle errors
-      console.error("Error fetching data:", error.message);
-    }
-  };
-  // fetchData();
-  // useEffect(() => {
-  // }, []);
+  useEffect(() => {
+    axios.get(`${BACKEND_URL}/stats`)
+      .then((res) => {
+        if (res.data && res.data.contributors) {
+          setData(res.data.contributors);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to fetch contributors stats:", err.message);
+      });
+  }, []);
   return (
     <>
       <CssVarsProvider defaultMode="dark">
@@ -308,7 +299,7 @@ export default function Contributors() {
               pauseOnHover={true}
               speed={100}
             >
-              {temp.map((item) => (
+              {data.map((item) => (
                 <div key={item.name} className="w-full phone:mx-3 max-phone:mx-2">
                   <div key={item.name} className="w-fit">
                     <Link to={item.profile}>
@@ -380,7 +371,7 @@ export default function Contributors() {
               speed={100}
               direction="right"
             >
-              {temp.map((item) => (
+              {data.map((item) => (
                 <div key={item.name} className="w-full phone:mx-3 max-phone:mx-2">
                   <Link to={item.profile}>
                     <Card
