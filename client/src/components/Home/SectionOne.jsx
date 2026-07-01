@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 // import { Element } from "react-scroll";
 
 import meltcd from "@assets/meltcd.png";
@@ -21,9 +22,21 @@ import AuthModal from "../globals/AuthModal";
 import Marquee from "react-fast-marquee";
 
 
+const quotes = [
+  { text: "Small commits every day build big careers.", author: "Digitomize" },
+  { text: "Consistency is what transforms average into excellence.", author: "Digitomize" },
+  { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+  { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+  { text: "The only way to learn a new programming language is by writing programs in it.", author: "Dennis Ritchie" },
+  { text: "Make it work, make it right, make it fast.", author: "Kent Beck" }
+];
+
 export default function SectionOne() {
 
   const { user } = useUserAuth();
+  const quote = useMemo(() => {
+    return quotes[Math.floor(Math.random() * quotes.length)];
+  }, []);
   return (
     <div className="font-['Geist'] xl:pt-8 max-md:pt-4 items-center flex flex-col text-center phone:mt-16">
       <motion.div
@@ -34,33 +47,22 @@ export default function SectionOne() {
           duration: 1,
           type: "spring",
           stiffness: 100,
-          delay: 0,
         }}
+        className="w-10/12"
       >
-        <Link to={"https://github.com/digitomize/digitomize"}>
-          <div className="z-10 flex min-h-[2rem] items-center justify-center">
-            <AnimatedGradientText>
-              <span
-              target="_blank"
-              rel="noopener noreferrer"
+        {/* <div className="flex justify-center my-4">
+          <AnimatedGradientText>
+            🎉 <hr className="mx-2 h-4 w-[1px] shrink-0 bg-gray-300" />{" "}
+            <span
               className={cn(
-                "inline animate-gradient bg-gradient-to-r from-[#f0f8ff] via-[#f0f8ff] to-[#f0f8ff] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent flex justify-center items-center",
-                )}>
-                  We're Open Source 
-                  <hr className="mx-2 h-4 w-[0.5px] bg-[#f0f8ff]" />
-                  Star Now!
-              </span>
-              &nbsp;
-              <Star fontSize="small" sx={{color:"gold"}}/>
-              <ChevronRight
-              className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5"
-              style={{ color: "#f0f8ff" }}
-              />
-            </AnimatedGradientText>
-          </div>
-        </Link>
-      </motion.div>
-      <div className="w-10/12">
+                `inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`,
+              )}
+            >
+              Introducing Digitomize extension
+            </span>
+            <ChevronRight className="ml-1 h-3 w-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
+          </AnimatedGradientText>
+        </div> */}
         <motion.h1
           initial={{ opacity: 0, x: -150 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -71,12 +73,12 @@ export default function SectionOne() {
             stiffness: 100,
             delay: 0.5,
           }}
-          className="mt-2 text-white max-md:text-4xl md:text-7xl"
+          className="xl:text-7xl max-md:text-4xl phone:text-5xl font-extrabold text-[#F0ECE5] tracking-tight leading-none"
         >
-          <span>One place for all your</span>
-          <span className="block mt-1 md:mt-6 relative">
-            <span className="bg-digitomize-bg px-2 relative">
-              <span className="relative z-10">
+          One stop solution for all your{" "}
+          <span className="relative inline-block mt-2">
+            <span className="relative z-10 px-4 py-2 text-black bg-[#1584FF] rounded-3xl">
+              <span className="relative z-20 text-white">
                 {/* <img src={santaHat} className="absolute -rotate-45 transform h-16 w-16 -left-2 top-[-10%]" alt="Santa Hat" /> */}
                 coding platforms
               </span>
@@ -98,7 +100,24 @@ export default function SectionOne() {
         >
           Elevate your coding and development journey with digitomize
         </motion.p>
-      </div>
+        <motion.blockquote
+          initial={{ opacity: 0, x: -150 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 1,
+            type: "spring",
+            stiffness: 100,
+            delay: 1.2,
+          }}
+          className="mx-auto mt-6 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 font-['Geist'] text-sm text-[#C7D2FE] shadow-[0_0_35px_rgba(99,102,241,0.08)] backdrop-blur sm:text-base md:text-lg"
+        >
+          <p>"{quote.text}"</p>
+          <footer className="mt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#8D65FF] sm:text-sm">
+            - {quote.author}
+          </footer>
+        </motion.blockquote>
+      </motion.div>
       <motion.div
         initial={{ opacity: 0, y: 150 }}
         whileInView={{ opacity: 1, y: 0 }}
