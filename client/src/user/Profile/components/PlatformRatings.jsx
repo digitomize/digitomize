@@ -116,7 +116,7 @@ function PlatformRatings() {
                   <OpenInNew />
                 </a>
               </h2>
-              <div className="info flex flex-row w-full justify-around my-3">
+              <div className="info flex flex-row w-full justify-around my-3 flex-wrap gap-y-4">
                 <div className="flex flex-col items-center">
                   <h3 className="text-xl">{platformData?.rating || "null"}</h3>
                   <div className="badge badge-outline text-[#f6c43d] my-2">
@@ -137,6 +137,14 @@ function PlatformRatings() {
                     contests
                   </div>
                 </div>
+                {platformData?.totalQuestions > 0 && (
+                  <div className="flex flex-col items-center">
+                    <h3 className="text-xl">{platformData.totalQuestions}</h3>
+                    <div className="badge badge-outline text-[#28da28] my-2">
+                      solved
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="buttons">
                 <button

@@ -56,11 +56,34 @@ async function codechef_u (username) {
           stars = 7;
         }
 
+        // Parse solved problems from HTML
+        const solvedProblems = new Set();
+        const startIdx = response.indexOf('class="rating-data-section problems-solved"');
+        if (startIdx !== -1) {
+          const rest = response.substring(startIdx);
+          const endIdx = rest.indexOf('</section>');
+          const sectionContent = endIdx !== -1 ? rest.substring(0, endIdx) : rest;
+          
+          const problemRegex = /style="font-size:\s*12px";?\s*>\s*([^<]+)\s*<\/span>/g;
+          let pMatch;
+          while ((pMatch = problemRegex.exec(sectionContent)) !== null) {
+            const problem = pMatch[1].trim();
+            if (problem && problem !== "," && problem !== "&nbsp;") {
+              solvedProblems.add(problem);
+            }
+          }
+        }
+
         return {
           attendedContestsCount: allContests.length,
           handle: username,
           rating: lastContestRating,
           rank: `${stars} star`,
+          totalQuestions: solvedProblems.size,
+          easyQuestions: 0,
+          mediumQuestions: 0,
+          hardQuestions: 0,
+          allContests: allContests,
         };
       } else {
         throw new Error("User has no contest data");

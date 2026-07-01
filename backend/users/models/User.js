@@ -22,6 +22,10 @@ const contestToggleSchema = new mongoose.Schema({
   easyQuestions:Number,
   mediumQuestions:Number,
   hardQuestions: Number,
+  allContests: {
+    type: Array,
+    default: [],
+  },
 });
 
 const communitySchema = new mongoose.Schema({

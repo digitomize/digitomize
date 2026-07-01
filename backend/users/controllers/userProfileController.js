@@ -69,6 +69,7 @@ const handleUserDataUpdate = async (user) => {
         platformData.easyQuestions = newData.easyQuestions;
         platformData.mediumQuestions = newData.mediumQuestions;
         platformData.hardQuestions = newData.hardQuestions;
+        platformData.allContests = newData.allContests || [];
       }
     }
   }
@@ -158,6 +159,7 @@ function handleCodingPlatform (targetObject, platform, platformKey) {
       easyQuestions: platform.easyQuestions || null,
       mediumQuestions: platform.mediumQuestions || null,
       hardQuestions: platform.hardQuestions || null,
+      allContests: platform.allContests || [],
     };
   } else {
     targetObject[platformKey] = {
@@ -170,6 +172,7 @@ function handleCodingPlatform (targetObject, platform, platformKey) {
       easyQuestions: null,
       mediumQuestions: null,
       hardQuestions: null,
+      allContests: [],
     };
   }
 }
