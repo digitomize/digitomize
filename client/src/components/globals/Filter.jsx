@@ -24,6 +24,7 @@ import { Element } from "react-scroll";
 import CustomSlider from "../CustomSlider";
 const backendUrl = import.meta.env.VITE_REACT_APP_BACKEND_URL;
 const MenuProps = {
+  disablePortal: true,
   PaperProps: {
     style: {
       maxHeight: "none",
@@ -91,7 +92,6 @@ function Filter() {
   };
   const handleChange = (e) => {
     setSelectedPlatforms(e.target.value);
-    setOpen(!open);
   };
   return (
     <>
@@ -115,6 +115,8 @@ function Filter() {
             variant="filled"
             sx={{ m: 1, minWidth: 300 }}
             className={"filter bg-filter rounded-lg platform-container max-sm:justify-center"} // to make it fixed while scroll add class "fixed" on condition "isFixed"
+            onMouseEnter={() => setOpen(true)}
+            onMouseLeave={() => setOpen(false)}
           >
             <InputLabel
               variant="filled"
@@ -129,7 +131,8 @@ function Filter() {
               open={open}
               multiple
               value={selectedPlatforms}
-              onClick={!open ? () => setOpen(true) : () => setOpen(false)}
+              onClose={() => setOpen(false)}
+              onOpen={() => setOpen(true)}
               onChange={handleChange}
               input={<OutlinedInput id="select-multiple-chip" label="" />}
               renderValue={(selected) => (
